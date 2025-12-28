@@ -1,235 +1,295 @@
-# CrossFit Scaling Guide - Mobile Application
+# CrossFit Workout Planner - Desktop Application
 
-A comprehensive React Native mobile application for iOS and Android that provides an exhaustive list of CrossFit workout movement scalings and adaptations. Perfect for athletes of all levels, from beginners to those recovering from injuries.
+A comprehensive Windows desktop application for generating and managing CrossFit workouts based on Greg Glassman's theoretical template for CrossFit programming. This application creates customized 12-week training plans with various themes and exports workouts to Beyond the Whiteboard format.
 
-## 🎯 Features
+## Features
 
 ### Core Functionality
-- **Exhaustive Movement Database**: 25+ CrossFit movements across all categories
-- **Detailed Scaling Options**: Multiple alternatives for each movement
-- **Smart Filtering System**: Filter by physical limitation and movement category
-- **Search Functionality**: Quickly find specific movements
-- **Favorites System**: Save frequently used movements for quick access
-- **Offline Support**: All data stored locally, works without internet
+- **Workout Generation**: Creates workouts based on CrossFit's M-G-W (Metabolic-Gymnastics-Weightlifting) modalities
+- **12-Week Plans**: Generates complete training programs with progressive overload
+- **Multiple Themes**: Olympic Lifting, Cardio Endurance, Bodyweight Skills, Competition Prep, Strength Focus, General Fitness
+- **Custom Workout Creation**: Build and save your own workouts
+- **AI Integration**: Optional AI-powered workout optimization and suggestions
+- **Beyond the Whiteboard Export**: Direct export to BTB format for gym management
+- **Extensive Exercise Database**: 60+ exercises across all modalities with scaling options
 
-### Movement Categories
-- **Gymnastics**: Pull-ups, push-ups, handstand push-ups, muscle-ups, etc.
-- **Weightlifting**: Deadlifts, squats, cleans, snatches, thrusters, etc.
-- **Cardio**: Running, rowing, assault bike, etc.
-- **Mixed Modal**: Wall balls, kettlebell swings, etc.
+### Programming Principles
+Based on Greg Glassman's CrossFit programming template:
+- **3-Day Cycle Pattern**: M-G-W-M-G-W rotation with rest days
+- **Single Element Days**: Focus on one modality (Metabolic/Gymnastics/Weightlifting)
+- **Couplet Days**: Two modalities for time (Task Priority)
+- **Triplet Days**: Three modalities AMRAP (Time Priority)
+- **Progressive Overload**: Difficulty increases throughout 12-week plans
 
-### Physical Limitation Filters
-- **Mobility Issues**: Scalings for limited range of motion
-- **Injury/Recovery**: Safe alternatives during rehabilitation
-- **Strength Limitations**: Progressive options for building strength
-- **Limited Equipment**: Home workout alternatives
-- **Pregnancy**: Safe modifications for expecting athletes
-- **Beginner**: Entry-level alternatives
-- **Senior Athletes**: Age-appropriate modifications
+### User Interface
+- **Modern PyQt5 Interface**: Clean, professional desktop application
+- **Tabbed Navigation**: Easy switching between Workout Generator, Custom Workouts, and Plan Manager
+- **Real-time Generation**: Workouts generated instantly with no UI freezing
+- **Workout Preview**: Detailed workout display with coaching notes
+- **Export Options**: Multiple formats (JSON, CSV, BTB, Wodify)
 
-## 📱 Screenshots
-
-The app features:
-- Clean, modern interface with intuitive navigation
-- Color-coded movement categories
-- Detailed movement cards with descriptions
-- Comprehensive scaling options with difficulty levels
-- Equipment requirements for each scaling
-- Muscle groups worked
-
-## 🚀 Getting Started
+## Installation
 
 ### Prerequisites
-- Node.js (v14 or higher)
-- npm or yarn
-- Expo CLI (installed globally)
-- iOS Simulator (for Mac) or Android Studio (for Android development)
-- Expo Go app on your mobile device (for testing)
+- Python 3.8 or higher
+- Windows 10/11 (recommended)
+- 4GB RAM minimum
+- 500MB disk space
 
-### Installation
+### Setup Instructions
 
-1. **Clone or navigate to the project directory**
+1. **Clone or Download** the application files:
    ```bash
-   cd crossfit-scaling-app
+   git clone https://github.com/your-repo/crossfit-workout-planner
+   cd crossfit-workout-planner
    ```
 
-2. **Install dependencies**
+2. **Install Dependencies**:
    ```bash
-   npm install
+   pip install -r requirements.txt
    ```
 
-3. **Start the development server**
+3. **Initialize Database** (automatic on first run):
    ```bash
-   npm start
+   python workout_generator.py
    ```
 
-4. **Run on your device or simulator**
-   - **iOS**: Press `i` in the terminal or scan QR code with Camera app
-   - **Android**: Press `a` in the terminal or scan QR code with Expo Go app
-   - **Web**: Press `w` in the terminal (for testing only)
+4. **Run Application**:
+   ```bash
+   python crossfit_app.py
+   ```
 
-## 📦 Building for Production
+### Optional: AI Integration
+To enable AI-powered features:
+1. Get an OpenAI API key from https://platform.openai.com/
+2. Set environment variable:
+   ```bash
+   set OPENAI_API_KEY=your_api_key_here
+   ```
+   Or modify the `ai_integration.py` file to include your key directly.
 
-### Android APK
+## Usage
+
+### Generating Workouts
+
+1. **Select Workout Type**:
+   - Single Element (Metabolic/Gymnastics/Weightlifting)
+   - Couplet (Mixed Modalities)
+   - Triplet (All Modalities)
+
+2. **Choose Theme**:
+   - General Fitness
+   - Olympic Lifting
+   - Cardio Endurance
+   - Bodyweight Skills
+   - Competition Prep
+   - Strength Focus
+
+3. **Set Difficulty** (1-5 scale):
+   - 1-2: Beginner friendly
+   - 3: Intermediate
+   - 4-5: Advanced/Competition level
+
+4. **Generate**:
+   - Single Workout: Creates one workout
+   - Generate Week: Creates 6-day weekly schedule
+   - Generate 12-Week Plan: Creates complete training program
+
+### Custom Workouts
+
+1. Click "Custom Workout" tab
+2. Enter workout name and description
+3. Add exercises from the comprehensive database
+4. Set reps, weights, sets for each exercise
+5. Save for future use
+
+### Export to Beyond the Whiteboard
+
+1. Generate or select a workout
+2. Click "Export for BTB" button
+3. Choose export format (JSON/CSV)
+4. Import the generated file into Beyond the Whiteboard
+
+### Managing Training Plans
+
+1. Use the "Plan Manager" tab
+2. View saved 12-week plans
+3. Edit individual workouts within plans
+4. Export entire plans for gym use
+
+## Database Structure
+
+### Tables
+- **exercise_categories**: M, G, W modalities
+- **exercises**: 60+ exercises with details and scaling
+- **workout_templates**: Based on CrossFit template
+- **workouts**: Generated and custom workouts
+- **training_plans**: 12-week programs
+- **plan_daily_workouts**: Daily workout assignments
+
+### Exercise Categories
+- **Metabolic (M)**: Run, Row, Bike, Jump Rope, Ski Erg, Burpee, etc.
+- **Gymnastics (G)**: Pull-ups, Push-ups, Handstand Push-ups, Muscle-ups, etc.
+- **Weightlifting (W)**: Snatch, Clean and Jerk, Squats, Presses, etc.
+
+## AI Integration Features (Optional)
+
+### Workout Analysis
+- Quality scoring (1-10 scale)
+- Strengths and improvement areas
+- Balance assessment across modalities
+
+### Workout Optimization
+- Goal-based modifications
+- Exercise substitutions
+- Scaling suggestions
+
+### Progression Planning
+- AI-enhanced 12-week plans
+- Personalized progression curves
+- Deload and testing periods
+
+## File Structure
+
+```
+crossfit-workout-planner/
+├── crossfit_app.py              # Main desktop application
+├── workout_generator.py         # Core workout generation engine
+├── ai_integration.py            # AI-powered features
+├── btb_export.py               # Beyond the Whiteboard export
+├── database_schema.sql         # Database structure
+├── comprehensive_exercise_database.sql  # Exercise data
+├── requirements.txt            # Python dependencies
+├── README.md                   # This file
+└── crossfit_workouts.db        # SQLite database (created automatically)
+```
+
+## Workout Examples
+
+### Single Element - Metabolic
+- **Workout**: 10K Run
+- **Focus**: Long, slow distance cardio
+- **Duration**: 45 minutes
+- **Notes**: Maintain steady pace, focus on breathing
+
+### Couplet - Task Priority  
+- **Workout**: 5 rounds of 10 Burpees + 15 Box Jumps
+- **Focus**: Power and conditioning
+- **Duration**: 15-25 minutes
+- **Notes**: Break strategically, maintain intensity
+
+### Triplet - Time Priority
+- **Workout**: 20 min AMRAP of 400m Run + 10 Pull-ups + 15 Air Squats
+- **Focus**: Work capacity across modalities
+- **Duration**: 20 minutes
+- **Notes**: Pacing is key, smooth transitions
+
+## Customization
+
+### Adding Custom Exercises
+1. Use the Custom Workout tab
+2. Click "Add New Exercise"
+3. Enter exercise details including:
+   - Name and category
+   - Equipment needed
+   - Difficulty level
+   - Common rep schemes
+   - Scaling options
+
+### Modifying Themes
+Edit the `workout_themes` table in the database to adjust:
+- Exercise category weights
+- Focus areas
+- Progression curves
+
+### Export Formats
+Modify `btb_export.py` to support additional formats:
+- SugarWOD
+- TrainHeroic
+- Custom gym systems
+
+## Troubleshooting
+
+### Common Issues
+
+**Database Error**: "table already exists"
+- Delete `crossfit_workouts.db` and restart application
+
+**UI Freezing**: Workouts take time to generate
+- The app uses threading, but complex plans may take 10-30 seconds
+
+**AI Features Not Working**: API key issues
+- Verify OpenAI API key is set correctly
+- Check internet connection
+
+**Export Fails**: File permission issues
+- Ensure write permissions in application folder
+- Choose different export location
+
+### Performance Tips
+- Close other applications during 12-week plan generation
+- Use SSD storage for better database performance
+- Ensure adequate RAM (8GB+ recommended for heavy use)
+
+## Development
+
+### Adding New Features
+1. Core logic: Modify `workout_generator.py`
+2. UI changes: Update `crossfit_app.py`
+3. Database changes: Update SQL files
+4. Export formats: Modify `btb_export.py`
+
+### Testing
 ```bash
-# Install EAS CLI
-npm install -g eas-cli
+# Test workout generation
+python workout_generator.py
 
-# Configure EAS
-eas build:configure
+# Test AI integration
+python ai_integration.py
 
-# Build APK
-eas build --platform android --profile preview
+# Test export functionality
+python btb_export.py
 ```
 
-### iOS App
-```bash
-# Build for iOS (requires Apple Developer account)
-eas build --platform ios
-```
+### Contributing
+1. Fork the repository
+2. Create feature branch
+3. Test thoroughly
+4. Submit pull request
 
-### Alternative: Expo Build Service
-```bash
-# For Android
-expo build:android
+## Support
 
-# For iOS
-expo build:ios
-```
+### Documentation
+- CrossFit Journal Article: "A Theoretical Template for CrossFit's Programming"
+- Exercise reference: CrossFit Training Guide
+- Programming principles: CrossFit Level 1 Training Guide
 
-## 🏗️ Project Structure
+### Community
+- GitHub Issues: Report bugs and request features
+- CrossFit Forums: Programming discussions
+- Beyond the Whiteboard: Import/export support
 
-```
-crossfit-scaling-app/
-├── App.js                      # Main app component with navigation
-├── app.json                    # Expo configuration
-├── package.json                # Dependencies
-├── data/
-│   └── movements.js            # Complete movement database
-├── screens/
-│   ├── MovementsScreen.js      # Main movements list and detail view
-│   ├── FiltersScreen.js        # Filter selection interface
-│   ├── FavoritesScreen.js      # Saved favorites list
-│   └── AboutScreen.js          # App information and usage guide
-└── assets/                     # App icons and images
-```
+## License
 
-## 🎨 Customization
+This project is for educational and personal use. CrossFit is a registered trademark of CrossFit, Inc.
 
-### Adding New Movements
+## Version History
 
-Edit `data/movements.js` to add new movements:
+### v1.0.0 (Current)
+- Initial release with core functionality
+- PyQt5 desktop interface
+- Database-driven workout generation
+- AI integration (optional)
+- Beyond the Whiteboard export
+- 12-week plan generation
 
-```javascript
-{
-  id: 26,
-  name: 'New Movement',
-  category: 'gymnastics', // or 'weightlifting', 'cardio', 'mixed'
-  description: 'Movement description',
-  equipment: ['Equipment needed'],
-  musclesWorked: ['Muscle groups'],
-  scalings: [
-    {
-      limitation: 'strength', // or 'mobility', 'injury', etc.
-      options: [
-        {
-          name: 'Scaling Option Name',
-          description: 'How to perform the scaling',
-          equipment: ['Equipment needed'],
-          difficulty: 'beginner', // or 'intermediate', 'advanced'
-        }
-      ]
-    }
-  ]
-}
-```
-
-### Adding New Limitation Types
-
-Edit the `limitationTypes` array in `data/movements.js`:
-
-```javascript
-{
-  id: 'new_limitation',
-  name: 'Display Name',
-  icon: 'ionicon-name'
-}
-```
-
-## 🛠️ Technologies Used
-
-- **React Native**: Cross-platform mobile framework
-- **Expo**: Development platform and build service
-- **React Navigation**: Navigation library
-- **AsyncStorage**: Local data persistence
-- **Ionicons**: Icon library
-
-## 📖 Usage Guide
-
-### For Athletes
-
-1. **Browse Movements**: Explore the complete list in the Movements tab
-2. **Apply Filters**: Use the Filters tab to find movements for your specific needs
-3. **View Details**: Tap any movement to see all scaling options
-4. **Save Favorites**: Tap the heart icon to save movements you use frequently
-5. **Search**: Use the search bar to quickly find specific movements
-
-### For Coaches
-
-This app is perfect for:
-- Programming workouts for athletes with different abilities
-- Finding appropriate scalings during class
-- Teaching progression paths for complex movements
-- Accommodating injuries and limitations
-
-## 🔒 Privacy
-
-- All data is stored locally on your device
-- No user data is collected or transmitted
-- No internet connection required after installation
-- No account or login required
-
-## ⚠️ Disclaimer
-
-This app provides general scaling suggestions and should not replace professional medical advice. Always consult with a qualified CrossFit coach or healthcare provider before attempting new exercises, especially if you have injuries or medical conditions.
-
-## 🤝 Contributing
-
-To contribute to this project:
-1. Add new movements to the database
-2. Improve scaling descriptions
-3. Add more limitation categories
-4. Enhance UI/UX
-5. Report bugs or suggest features
-
-## 📄 License
-
-This project is open source and available for personal and commercial use.
-
-## 🆘 Support
-
-For issues, questions, or suggestions:
-- Check the About tab in the app for usage instructions
-- Review this README for technical documentation
-- Consult with a CrossFit coach for movement-specific questions
-
-## 🎯 Future Enhancements
-
-Potential features for future versions:
-- Video demonstrations for each scaling
-- Custom workout builder
-- Progress tracking
-- Community-submitted scalings
-- Integration with workout tracking apps
-- Multi-language support
-- Dark mode
-
-## 📱 Compatibility
-
-- **iOS**: iOS 13.0 or higher
-- **Android**: Android 5.0 (API 21) or higher
-- **Tablets**: Fully supported on both platforms
+### Planned Features
+- Web interface version
+- Mobile companion app
+- More export formats
+- Advanced analytics
+- Community workout sharing
 
 ---
 
-**Made with ❤️ for the CrossFit community**
+**Built with ❤️ for the CrossFit community**
