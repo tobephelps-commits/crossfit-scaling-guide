@@ -1,0 +1,33 @@
+# CrossFit Workout Planner Requirements
+
+# Core Dependencies
+PyQt5==5.15.10
+sqlite3
+
+# AI Integration (optional, requires API key)
+openai==1.3.7
+
+# Data Processing
+pandas==2.1.3
+numpy==1.24.3
+
+# Export and File Handling
+openpyxl==3.1.2
+xlrd==2.0.1
+reportlab==4.0.7
+
+# Web Scraping for additional workout sources
+beautifulsoup4==4.12.2
+requests==2.31.0
+selenium==4.15.2
+
+# Database
+sqlalchemy==2.0.23
+
+# Testing
+pytest==7.4.3
+pytest-qt==4.2.0
+
+# Utilities
+python-dateutil==2.8.2
+pytz==2023.3
